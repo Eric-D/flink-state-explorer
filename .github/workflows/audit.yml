@@ -9,15 +9,11 @@ on:
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
-  cargo-audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: rustsec/audit-check@v2
-        with: { token: '${{ secrets.GITHUB_TOKEN }}' }
+  # Tout Cargo.lock, fonctionnalités optionnelles comprises. Remplace rustsec/audit-check, qui
+  # échouait sans faille dès qu'il avait un avertissement à écrire (droits en lecture seule).
   cargo-deny:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: EmbarkStudios/cargo-deny-action@v2
-        with: { command: check }
+        with: { command: check, arguments: --all-features }
