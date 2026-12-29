@@ -1,5 +1,7 @@
 [advisories]
 yanked = "deny"
+# Abandonnée : ne bloque que pour une dépendance directe (chrono vient de parquet).
+unmaintained = "workspace"
 
 [bans]
 multiple-versions = "warn"
