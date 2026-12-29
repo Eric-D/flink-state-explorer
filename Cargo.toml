@@ -21,7 +21,7 @@ web = ["dep:hyper", "dep:hyper-util", "dep:http-body-util", "dep:tokio", "dep:ge
 [dependencies]
 ratatui = "0.30"
 crossterm = "0.29"
-rocksdb = { version = "0.24", features = ["snappy"], optional = true }
+rocksdb = { version = "0.25", features = ["snappy"], optional = true }
 protox = "0.10"
 prost-reflect = "0.16"
 serde = { version = "1", features = ["derive"] }
