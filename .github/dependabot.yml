@@ -1,0 +1,40 @@
+# Lu chaque jour par une tâche sidecar, qui fusionne seule les PR mineures ou correctives
+# dont la CI est verte. Les mises à jour de sécurité arrivent dès la publication d'un avis
+# (réglage du dépôt), sans attendre ce passage hebdomadaire.
+# test-flink-job/pom.xml n'y est pas : ses versions suivent Flink 1.20, et ses vrais tests
+# demandent Docker, que la CI n'utilise pas.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    # Une version piégée est en général retirée en quelques jours.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Une mise à jour majeure a sa propre PR
+      crates:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]

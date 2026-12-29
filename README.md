@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Eric-D/flink-state-explorer?include_prereleases&sort=semver)](https://github.com/Eric-D/flink-state-explorer/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable%20(edition%202021)-orange.svg)](https://www.rust-lang.org)
-[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg)](https://renovatebot.com)
+[![Dependabot](https://img.shields.io/badge/dependabot-enabled-brightgreen.svg)](.github/dependabot.yml)
 
 > **Status:** provided as-is — issues and pull requests may not be actively monitored.
 
