@@ -42,7 +42,7 @@ hyper-util = { version = "0.1", default-features = false, features = ["tokio"], 
 http-body-util = { version = "0.1", optional = true }
 tokio = { version = "1", default-features = false, features = ["rt", "net", "time", "sync", "signal"], optional = true }
 # The session token: 128 bits from the OS's CSPRNG.
-getrandom = { version = "0.3", optional = true }
+getrandom = { version = "0.4", optional = true }
 
 [dev-dependencies]
 # Build a Snappy-framed key-group in tests, to prove the compressed path decodes.
